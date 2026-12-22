@@ -1,6 +1,8 @@
 Revision history for {{$dist->name}}
 
 {{$NEXT}}
+
+2.83      2026-12-22 15:49:33 -0700
   - [Author::Plicease::Upload] Add github option, which attaches the tarball
     to the GitHub release (via gh) instead of uploading to CPAN or copying
     to a local release directory.  Only allowed inside a GitHub Actions
