@@ -1,6 +1,14 @@
 Revision history for {{$dist->name}}
 
 {{$NEXT}}
+  - [Author::Plicease::Upload] Add github option, which attaches the tarball
+    to the GitHub release (via gh) instead of uploading to CPAN or copying
+    to a local release directory.  Only allowed inside a GitHub Actions
+    workflow, and mutually exclusive with cpan (cpan defaults to 0 when
+    github is on)
+  - [@Author::Plicease] Under GitHub Actions (GITHUB_ACTIONS=true) only
+    Git::Check is used; Git::Commit, Git::Tag and Git::Push are left to
+    the workflow
 
 2.82      2026-11-27 04:28:57 -0700
   - Drop support for Perl 5.22 (new min: 5.24)

@@ -296,8 +296,14 @@ L<Author::Plicease::Cleaner|Dist::Zilla::Plugin::Author::Plicease::Cleaner>.
 
     if(Dist::Zilla::Plugin::Author::Plicease->git)
     {
+      # In a GitHub Actions workflow the workflow itself is responsible for
+      # tagging, and for getting the post-release changes (eg. Changes) back
+      # into the repository, so only keep the sanity check.
+      my $in_gh_actions = ($ENV{GITHUB_ACTIONS} // '') eq 'true';
+
       foreach my $plugin (qw( Git::Check Git::Commit Git::Tag Git::Push ))
       {
+        next if $in_gh_actions && $plugin ne 'Git::Check';
         my %args;
         $args{'allow_dirty'} = [ qw( dist.ini Changes README.md ), @{ $self->payload->{allow_dirty} || [] } ]
           if $plugin =~ /^Git::(Check|Commit)$/;
